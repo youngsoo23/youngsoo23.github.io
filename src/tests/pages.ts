@@ -15,6 +15,7 @@ export const PAGE_PATHS: string[] = [
   '/career/',
   '/projects/',
   '/posts/',
+  '/posts/page/2/',
   '/posts/fixture-post-one/',
   '/resume/',
   '/tags/',

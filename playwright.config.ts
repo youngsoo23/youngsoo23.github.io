@@ -12,7 +12,7 @@ export default defineConfig({
     command: SERVER_COMMAND,
     url: BASE_URL,
     timeout: SERVER_TIMEOUT_MS,
-    env: { USE_FIXTURE_POSTS: 'true' },
+    env: { USE_FIXTURE_POSTS: 'true', POSTS_PER_PAGE: '2' },
     reuseExistingServer: !process.env.CI,
   },
   use: {

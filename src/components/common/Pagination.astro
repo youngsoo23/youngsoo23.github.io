@@ -1,0 +1,79 @@
+---
+import { withBase } from '@/lib/paths';
+
+interface Props {
+  current: number;
+  total: number;
+  pathFor: (page: number) => string;
+}
+
+const { current, total, pathFor } = Astro.props;
+const pages = Array.from({ length: total }, (_, index) => index + 1);
+---
+
+{total > 1 && (
+  <nav class="pagination" aria-label="페이지 이동">
+    {current > 1 ? (
+      <a class="page-link" href={withBase(pathFor(current - 1))} rel="prev">
+        <span aria-hidden="true">←</span> 이전
+      </a>
+    ) : (
+      <span class="page-link" aria-disabled="true">
+        <span aria-hidden="true">←</span> 이전
+      </span>
+    )}
+    <ol class="page-numbers">
+      {pages.map((page) => (
+        <li>
+          <a
+            class="page-link"
+            href={withBase(pathFor(page))}
+            aria-current={page === current ? 'page' : undefined}
+            aria-label={`${page}페이지`}
+          >
+            {page}
+          </a>
+        </li>
+      ))}
+    </ol>
+    {current < total ? (
+      <a class="page-link" href={withBase(pathFor(current + 1))} rel="next">
+        다음 <span aria-hidden="true">→</span>
+      </a>
+    ) : (
+      <span class="page-link" aria-disabled="true">
+        다음 <span aria-hidden="true">→</span>
+      </span>
+    )}
+  </nav>
+)}
+
+<style>
+  @reference "@/styles/global.css";
+
+  .pagination {
+    @apply mt-10 flex flex-wrap items-center justify-center gap-3;
+  }
+
+  .page-numbers {
+    @apply m-0 flex list-none flex-wrap items-center gap-2 p-0;
+  }
+
+  .page-link {
+    @apply inline-flex min-h-[2.6rem] min-w-[2.6rem] items-center justify-center gap-2 border-2 border-ink bg-bg-elevated px-3 py-[0.5rem];
+    @apply font-heading text-[0.9rem] font-semibold text-ink shadow-[3px_3px_0_0_var(--ink)];
+    @apply transition-[translate,box-shadow,background-color,color] duration-120 ease-[ease];
+  }
+
+  a.page-link:hover {
+    @apply translate-x-[1px] translate-y-[1px] bg-accent text-bg shadow-[2px_2px_0_0_var(--ink)];
+  }
+
+  .page-link[aria-current='page'] {
+    @apply bg-accent text-bg;
+  }
+
+  .page-link[aria-disabled='true'] {
+    @apply cursor-not-allowed opacity-40 shadow-none;
+  }
+</style>
