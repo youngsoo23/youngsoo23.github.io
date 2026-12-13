@@ -81,6 +81,15 @@
   @apply my-7 block h-auto max-w-full border-2 border-ink shadow-[6px_6px_0_0_var(--ink)];
 }
 
+/* 한 문단에 이어 쓴 이미지(휴대폰 화면 캡처 등)는 나란히 놓는다. */
+.article-prose p:has(> img + img) {
+  @apply my-7 grid grid-cols-3 items-start gap-3;
+}
+
+.article-prose p:has(> img + img) img {
+  @apply my-0;
+}
+
 .article-prose code {
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);

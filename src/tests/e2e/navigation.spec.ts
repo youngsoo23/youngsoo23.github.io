@@ -53,7 +53,7 @@ test('project cards without links have no link row', async ({ page }) => {
   await page.goto('/projects/');
   await expect(page.locator('[data-project-links]')).toHaveCount(0);
   await expect(page.locator('[data-metric]')).toHaveCount(0);
-  await expect(page.getByText('개인 프로젝트', { exact: false })).toHaveCount(1);
+  await expect(page.getByText('개인 프로젝트', { exact: false })).toHaveCount(2);
 });
 
 test('header controls keep working after moving between pages', async ({ page }) => {

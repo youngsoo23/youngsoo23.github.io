@@ -3,6 +3,7 @@ export const PROJECT_SLUGS: string[] = [
   'toggle-3-0',
   'global-mvp',
   'qbile-backoffice',
+  'awb-platform',
   'resume-matcher',
   'gamescout-multi-module',
   'huniq-common-module',
