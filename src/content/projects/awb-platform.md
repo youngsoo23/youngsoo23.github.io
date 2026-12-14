@@ -14,11 +14,15 @@ order: 0
 
 ## 화면
 
+참석 신청부터 팀 편성 확인까지의 흐름입니다.
+
+<video src="../../videos/awb-demo.mp4" poster="../../videos/awb-demo-poster.jpg" controls muted loop playsinline preload="metadata" width="720" height="1480" aria-label="AWB에서 참석 신청 후 팀 편성을 확인하는 화면 녹화"></video>
+
 ![AWB 경기 목록 화면](../../assets/projects/awb/game-list.png)
 ![AWB 경기 상세 화면](../../assets/projects/awb/game-detail.png)
 ![AWB 팀 편성 화면](../../assets/projects/awb/teams.png)
 
-화면의 이름과 장소는 모두 가상 데이터입니다.
+영상과 화면의 이름, 장소는 모두 가상 데이터입니다.
 
 ## 담당 범위
 
