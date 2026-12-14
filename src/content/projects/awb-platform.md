@@ -14,9 +14,9 @@ order: 0
 
 ## 화면
 
-참석 신청부터 팀 편성 확인까지의 흐름입니다.
+운영진 화면에서 경기 현황을 공유하고, 회원관리와 마이페이지를 확인하는 흐름입니다. 아래 사진은 일반 회원 화면입니다.
 
-<video src="../../videos/awb-demo.mp4" poster="../../videos/awb-demo-poster.jpg" controls muted loop playsinline preload="metadata" width="720" height="1480" aria-label="AWB에서 참석 신청 후 팀 편성을 확인하는 화면 녹화"></video>
+<video src="../../videos/awb-demo.mp4" poster="../../videos/awb-demo-poster.jpg" controls muted loop playsinline preload="metadata" width="720" height="1480" aria-label="AWB 운영진 화면에서 현황 공유, 회원관리, 마이페이지를 차례로 보는 화면 녹화"></video>
 
 ![AWB 경기 목록 화면](../../assets/projects/awb/game-list.png)
 ![AWB 경기 상세 화면](../../assets/projects/awb/game-detail.png)
