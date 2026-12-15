@@ -138,3 +138,32 @@
   padding: 0;
   overflow-wrap: normal;
 }
+
+.article-prose table {
+  display: block;
+  width: 100%;
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  border-collapse: collapse;
+  border: 2px solid var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.article-prose th,
+.article-prose td {
+  min-width: 6rem;
+  border: 1px solid var(--line);
+  padding: 0.5rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.article-prose th {
+  background: var(--bg-elevated);
+  color: var(--ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
