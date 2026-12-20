@@ -31,6 +31,64 @@ MSA 구조로 설계하는 방안도 검토했지만, 해외 시장 반응을 �
 
 데이터 모델 설계와 Spring Boot 기반 API 서버 구축을 담당했습니다.
 
+## 구조
+
+<p class="gm-hint">← 좌우로 스크롤해서 전체 구조를 볼 수 있습니다 →</p>
+<div class="gm-diagram" style="overflow-x:auto">
+<svg class="gm-svg" viewBox="0 0 760 480" role="img" aria-label="Global MVP 구조도. 프론트엔드가 단일 Spring Boot API 서버에 결제를 요청하고 상태 확인 API를 폴링합니다. API 서버는 idempotency key로 Stripe PaymentIntent를 생성하고, Stripe Webhook만 결제 상태를 갱신합니다. 또한 Starr API로 견적, 심사, 증권 발급을 처리하고, Redis에 Cache-Aside로 국가·상품 조회를 캐싱하며, MySQL에 저장하고, 장애는 Slack Webhook으로 알립니다. 관리자 백오피스에서 국가를 수정하면 캐시를 무효화합니다.">
+<style>
+.gm-svg{display:block;width:100%;min-width:680px;height:auto;font-family:var(--body)}
+.gm-box{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.gm-shadow{fill:var(--ink)}
+.gm-ext{fill:var(--bg);stroke:var(--ink);stroke-width:2;stroke-dasharray:6 4}
+.gm-api{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.gm-line{stroke:var(--ink);stroke-width:2;fill:none}
+.gm-hook{stroke:var(--accent);stroke-width:2.5;fill:none}
+.gm-t{fill:var(--ink);font-size:15px;font-weight:700;text-anchor:middle}
+.gm-s{fill:var(--muted);font-size:12px;text-anchor:middle}
+.gm-n{fill:var(--ink);font-size:12.5px;text-anchor:middle;font-weight:600}
+.gm-l{fill:var(--muted);font-size:11.5px}
+.gm-la{fill:var(--accent);font-size:11.5px;font-weight:700}
+.gm-arrow{fill:var(--ink)}
+.gm-arrow-a{fill:var(--accent)}
+.gm-hint{display:none;margin:0 0 .5rem;font-size:.8rem;color:var(--muted)}
+@media (max-width:640px){.gm-hint{display:block}}
+</style>
+<defs>
+<marker id="gm-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="gm-arrow" d="M0 0L10 5L0 10z"/></marker>
+<marker id="gm-ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="gm-arrow-a" d="M0 0L10 5L0 10z"/></marker>
+</defs>
+<rect class="gm-shadow" x="294" y="24" width="180" height="440"/><rect class="gm-api" x="290" y="20" width="180" height="440"/>
+<text class="gm-t" x="380" y="60">API 서버</text><text class="gm-s" x="380" y="82">Spring Boot</text><text class="gm-s" x="380" y="98">단일 MVP 구조 (MSA 아님)</text>
+<text class="gm-n" x="380" y="218">결제 상태는</text><text class="gm-n" x="380" y="236">Webhook만 갱신하고</text><text class="gm-n" x="380" y="254">프론트는 조회만 합니다</text>
+<rect class="gm-shadow" x="24" y="94" width="150" height="56"/><rect class="gm-box" x="20" y="90" width="150" height="56"/><text class="gm-t" x="95" y="115">프론트엔드</text><text class="gm-s" x="95" y="133">사용자</text>
+<rect class="gm-shadow" x="24" y="304" width="150" height="56"/><rect class="gm-box" x="20" y="300" width="150" height="56"/><text class="gm-t" x="95" y="325">관리자 백오피스</text><text class="gm-s" x="95" y="343">국가 추가·수정</text>
+<rect class="gm-ext" x="590" y="30" width="150" height="80"/><text class="gm-t" x="665" y="67">Stripe</text><text class="gm-s" x="665" y="85">외부 결제</text>
+<rect class="gm-ext" x="590" y="140" width="150" height="56"/><text class="gm-t" x="665" y="165">Starr API</text><text class="gm-s" x="665" y="183">해외 보험사</text>
+<rect class="gm-shadow" x="594" y="234" width="150" height="56"/><rect class="gm-box" x="590" y="230" width="150" height="56"/><text class="gm-t" x="665" y="255">Redis</text><text class="gm-s" x="665" y="273">캐시</text>
+<rect class="gm-shadow" x="594" y="314" width="150" height="56"/><rect class="gm-box" x="590" y="310" width="150" height="56"/><text class="gm-t" x="665" y="335">MySQL</text><text class="gm-s" x="665" y="353">DB</text>
+<rect class="gm-ext" x="590" y="390" width="150" height="56"/><text class="gm-t" x="665" y="415">Slack</text><text class="gm-s" x="665" y="433">운영팀 알림</text>
+<path class="gm-line" d="M170 118H288" marker-end="url(#gm-ah)"/>
+<text class="gm-l" x="230" y="94" text-anchor="middle">결제 요청 ·</text><text class="gm-l" x="230" y="106" text-anchor="middle">상태 확인 폴링</text>
+<path class="gm-line" d="M170 328H288" marker-end="url(#gm-ah)"/>
+<text class="gm-l" x="230" y="304" text-anchor="middle">국가 추가·수정</text><text class="gm-l" x="230" y="316" text-anchor="middle">→ 캐시 무효화</text>
+<path class="gm-line" d="M472 52H588" marker-end="url(#gm-ah)"/>
+<text class="gm-l" x="530" y="30" text-anchor="middle">결제 요청</text><text class="gm-l" x="530" y="42" text-anchor="middle">(idempotency key)</text>
+<path class="gm-hook" d="M588 96H472" marker-end="url(#gm-ah-a)"/>
+<text class="gm-la" x="530" y="72" text-anchor="middle">Webhook</text><text class="gm-la" x="530" y="84" text-anchor="middle">결제 상태 갱신</text>
+<path class="gm-line" d="M472 176H588" marker-end="url(#gm-ah)"/>
+<text class="gm-l" x="530" y="152" text-anchor="middle">견적 → 심사</text><text class="gm-l" x="530" y="164" text-anchor="middle">→ 증권 발급</text>
+<path class="gm-line" d="M472 268H588" marker-start="url(#gm-ah)" marker-end="url(#gm-ah)"/>
+<text class="gm-l" x="530" y="244" text-anchor="middle">Cache-Aside</text><text class="gm-l" x="530" y="256" text-anchor="middle">국가·상품 조회</text>
+<path class="gm-line" d="M472 338H588" marker-start="url(#gm-ah)" marker-end="url(#gm-ah)"/>
+<path class="gm-line" d="M472 418H588" marker-end="url(#gm-ah)"/>
+<text class="gm-l" x="530" y="396" text-anchor="middle">장애 알림</text><text class="gm-l" x="530" y="408" text-anchor="middle">(Slack Webhook)</text>
+<text class="gm-l" x="20" y="452">점선 박스 = 외부 시스템</text>
+</svg>
+</div>
+
+MSA 대신 단일 Spring Boot API 서버로 구성했습니다. 결제 상태는 Stripe Webhook만 갱신하고, 프론트는 결제 후 몇 초 뒤 상태 확인 API를 조회합니다. 국가·상품 조회는 Redis Cache-Aside로 처리하며, 관리자가 백오피스에서 국가를 수정하면 캐시를 지우고 다시 적재합니다. 설계 과정은 하단의 관련 글에 정리했습니다.
+
 ## 기술적 판단과 해결 방법
 
 - **MVP 우선.** MSA 대신 MVP 구조를 선택해 약 2개월 내 개발·런칭을 완료했습니다.
