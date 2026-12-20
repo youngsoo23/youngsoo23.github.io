@@ -31,6 +31,65 @@ metric:
 
 사용자 서비스·운영 백오피스·파트너 백오피스를 포함한 플랫폼 전반의 구조 설계와 개발을 담당했고, 그중 운영 백오피스는 단독으로 설계·구현했습니다.
 
+## 구조
+
+<p class="tg-hint">← 좌우로 스크롤해서 전체 구조를 볼 수 있습니다 →</p>
+<div class="tg-diagram" style="overflow-x:auto">
+<svg class="tg-svg" viewBox="0 0 760 450" role="img" aria-label="Toggle 3.0 구조도. 사용자 서비스, 운영 백오피스, 파트너 백오피스가 동기 REST로 공통 인프라인 Payment, Internal, Notification 서비스를 호출합니다. 세 서비스는 각각 독립 배포되고 DB 스키마가 분리되어 있습니다. PortOne Webhook만 Payment의 결제 상태를 변경하고, Internal은 실명인증 기관을 호출합니다.">
+<style>
+.tg-svg{display:block;width:100%;min-width:680px;height:auto;font-family:var(--body)}
+.tg-box{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.tg-shadow{fill:var(--ink)}
+.tg-ext{fill:var(--bg);stroke:var(--ink);stroke-width:2;stroke-dasharray:6 4}
+.tg-line{stroke:var(--ink);stroke-width:2;fill:none}
+.tg-hook{stroke:var(--accent);stroke-width:2.5;fill:none}
+.tg-group{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:6 4}
+.tg-bar{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.tg-t{fill:var(--ink);font-size:15px;font-weight:700;text-anchor:middle}
+.tg-s{fill:var(--muted);font-size:12px;text-anchor:middle}
+.tg-n{fill:var(--ink);font-size:12.5px;text-anchor:middle;font-weight:600}
+.tg-l{fill:var(--muted);font-size:12px}
+.tg-la{fill:var(--accent);font-size:12px;font-weight:700}
+.tg-arrow{fill:var(--ink)}
+.tg-arrow-a{fill:var(--accent)}
+.tg-hint{display:none;margin:0 0 .5rem;font-size:.8rem;color:var(--muted)}
+@media (max-width:640px){.tg-hint{display:block}}
+</style>
+<defs>
+<marker id="tg-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="tg-arrow" d="M0 0L10 5L0 10z"/></marker>
+<marker id="tg-ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="tg-arrow-a" d="M0 0L10 5L0 10z"/></marker>
+</defs>
+<rect class="tg-shadow" x="24" y="24" width="200" height="56"/><rect class="tg-box" x="20" y="20" width="200" height="56"/>
+<text class="tg-t" x="120" y="44">사용자 서비스</text><text class="tg-s" x="120" y="63">B2C</text>
+<rect class="tg-shadow" x="284" y="24" width="200" height="56"/><rect class="tg-box" x="280" y="20" width="200" height="56"/>
+<text class="tg-t" x="380" y="44">운영 백오피스</text><text class="tg-s" x="380" y="63">단독 설계·구현</text>
+<rect class="tg-shadow" x="544" y="24" width="200" height="56"/><rect class="tg-box" x="540" y="20" width="200" height="56"/>
+<text class="tg-t" x="640" y="44">파트너 백오피스</text><text class="tg-s" x="640" y="63">B2B</text>
+<path class="tg-line" d="M120 76V116M380 76V116M640 76V116"/>
+<rect class="tg-bar" x="20" y="116" width="720" height="34"/>
+<text class="tg-n" x="380" y="138">동기 REST 호출 · 서비스 디스커버리 없음 · Circuit Breaker 없음</text>
+<path class="tg-line" d="M120 150V190" marker-end="url(#tg-ah)"/><path class="tg-line" d="M380 150V190" marker-end="url(#tg-ah)"/><path class="tg-line" d="M640 150V190" marker-end="url(#tg-ah)"/>
+<rect class="tg-group" x="6" y="166" width="748" height="160"/>
+<rect class="tg-shadow" x="24" y="198" width="200" height="76"/><rect class="tg-box" x="20" y="194" width="200" height="76"/>
+<text class="tg-t" x="120" y="224">Payment</text><text class="tg-s" x="120" y="246">결제·취소</text>
+<rect class="tg-shadow" x="284" y="198" width="200" height="76"/><rect class="tg-box" x="280" y="194" width="200" height="76"/>
+<text class="tg-t" x="380" y="224">Internal</text><text class="tg-s" x="380" y="246">실명인증·청구</text>
+<rect class="tg-shadow" x="544" y="198" width="200" height="76"/><rect class="tg-box" x="540" y="194" width="200" height="76"/>
+<text class="tg-t" x="640" y="224">Notification</text><text class="tg-s" x="640" y="246">알림</text>
+<text class="tg-l" x="744" y="314" text-anchor="end">공통 인프라 · 서비스별 독립 배포 · DB 스키마 분리</text>
+<rect class="tg-ext" x="20" y="374" width="200" height="52"/>
+<text class="tg-t" x="120" y="398">PortOne</text><text class="tg-s" x="120" y="416">외부 결제 대행</text>
+<rect class="tg-ext" x="280" y="374" width="200" height="52"/>
+<text class="tg-t" x="380" y="398">실명인증 기관</text><text class="tg-s" x="380" y="416">외부 기관</text>
+<path class="tg-hook" d="M120 374V272" marker-end="url(#tg-ah-a)"/>
+<text class="tg-la" x="132" y="350">Webhook만 결제 상태를 변경</text>
+<path class="tg-line" d="M380 374V272" marker-end="url(#tg-ah)"/>
+<text class="tg-l" x="392" y="350">실명인증 호출</text>
+</svg>
+</div>
+
+사용자 서비스와 두 백오피스는 결제·실명인증·알림을 공통으로 필요로 했고, 이를 세 서비스로 분리해 독립 배포했습니다. 서비스 간 호출은 동기 REST만 사용해서 Payment에 장애가 나면 가입 처리도 영향을 받는 구조였고, 이 한계를 알고 선택했습니다. 선택 과정은 하단의 관련 글에 정리했습니다.
+
 ## 기술적 판단과 해결 방법
 
 - **공통 인프라 분리.** 결제(Payment)·인증(Internal)·알림(Notification) 기능을 별도 서비스로 분리해, 외부 기관 연동의 장애·비용 리스크가 전체로 번지지 않도록 격리했습니다.
