@@ -27,3 +27,25 @@ export async function getPublishedPosts(): Promise<CollectionEntry<'blog'>[]> {
   const posts = await getCollection('blog');
   return posts.filter((post) => !post.data.draft).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
+
+/** 직접 구현하며 정리한 학습 글에 붙는 태그. 홈의 최근 글에서는 실무 경험 글 뒤로 보낸다. */
+export const LEARNING_TAG = '학습';
+
+/** 실무 경험 글을 먼저, 학습 글을 그 뒤에 두고 각각 최신순으로 정렬한다. */
+export function sortPostsForHome(posts: CollectionEntry<'blog'>[]): CollectionEntry<'blog'>[] {
+  const isLearning = (post: CollectionEntry<'blog'>): boolean => post.data.tags.includes(LEARNING_TAG);
+  return [...posts].sort(
+    (a, b) => Number(isLearning(a)) - Number(isLearning(b)) || b.data.date.valueOf() - a.data.date.valueOf(),
+  );
+}
+
+/** 프로젝트를 배경으로 쓴 글 */
+export async function getPostsForProject(projectId: string): Promise<CollectionEntry<'blog'>[]> {
+  return (await getPublishedPosts()).filter((post) => post.data.projects.includes(projectId));
+}
+
+/** 글의 배경이 된 프로젝트. 존재하지 않는 slug는 건너뛴다. */
+export async function getProjectsForPost(post: CollectionEntry<'blog'>): Promise<Project[]> {
+  const projects = await getCollection('projects');
+  return post.data.projects.flatMap((id) => projects.filter((project) => project.id === id));
+}

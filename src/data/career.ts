@@ -48,7 +48,7 @@ export const career: CareerEntry[] = [
     end: '2022.10',
     role: '백엔드 매니저',
     summary:
-      'PHP 외주 프로젝트였던 매장 매출관리 플랫폼(Zelotek 2.0)을 Spring Boot로 전면 마이그레이션하고, AWS ECS·CodePipeline으로 무중단 배포 체계를 마련했습니다. 이어서 바코드 기반 출입·예약 서비스(Banny)를 Bitbucket Pipelines로 배포했고, 두 서비스 간 공통 유틸·응답 스키마·에러 핸들링 구조를 공유해 협업 효율을 높였습니다.',
+      'PHP 외주 프로젝트였던 매장 매출관리 플랫폼(Zelotek 2.0)을 Spring Boot로 전면 마이그레이션하고, AWS ECS·CodePipeline으로 무중단 배포 체계를 마련했습니다. 이어서 바코드 기반 출입·예약 서비스(Banny)를 Bitbucket Pipelines로 배포했고, 두 서비스 간 공통 유틸·응답 스키마·에러 핸들링을 하나의 공통 모듈로 통합해 공유했습니다.',
     tags: ['Java 17', 'Spring Boot 2.x', 'Spring Security', 'JPA', 'QueryDSL', 'MySQL', 'AWS'],
     projectSlugs: ['huniq-common-module'],
   },

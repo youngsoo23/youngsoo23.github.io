@@ -4,6 +4,7 @@ description: "Toggle 3.0 리빌드에서 사용자 서비스·백오피스를 �
 date: 2026-07-25
 tags: ["Architecture", "Legacy Rebuild", "Spring Boot"]
 draft: false
+projects: ["toggle-3-0"]
 ---
 
 ## 왜 나눴는가

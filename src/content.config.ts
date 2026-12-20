@@ -15,6 +15,8 @@ const blog = defineCollection({
       .default([])
       .transform((tags: string[]): string[] => [...new Set(tags)]),
     draft: z.boolean().default(false),
+    /** 이 글의 배경이 된 프로젝트의 slug(src/content/projects의 파일 이름) */
+    projects: z.array(z.string()).default([]),
   }),
 });
 

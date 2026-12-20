@@ -11,7 +11,7 @@ import Layout from '@/components/layout/Layout.astro';
 import Metric from '@/components/projects/Metric.astro';
 import { career, totalExperience } from '@/data/career';
 import { intro } from '@/data/about';
-import { getProjectGroups, getPublishedPosts, projectName, projectSubtitle } from '@/lib/content';
+import { getProjectGroups, getPublishedPosts, projectName, projectSubtitle, sortPostsForHome } from '@/lib/content';
 import { getIcon } from '@/lib/icons';
 import { withRo } from '@/lib/korean';
 import { getMetric } from '@/lib/metric';
@@ -33,7 +33,7 @@ import {
 const { flagship, side } = await getProjectGroups();
 const featured = flagship.filter((p) => p.data.featured).slice(0, 3);
 const sideProjects = side.slice(0, 3);
-const recentPosts = (await getPublishedPosts()).slice(0, 3);
+const recentPosts = sortPostsForHome(await getPublishedPosts()).slice(0, 3);
 
 const latest = career[0];
 
@@ -65,10 +65,14 @@ const sectionHeading = 'mt-0 mb-8 text-[clamp(1.8rem,3.2vw,2.5rem)] leading-[1.2
         <div class="flex items-center justify-between gap-12 max-md:flex-col max-md:items-start max-md:gap-10">
           <div class="flex min-w-0 flex-col items-start gap-7">
             <h1 id="hero-heading" class="m-0 text-[clamp(1.85rem,5vw,4.25rem)] leading-[1.2] tracking-[-0.02em]">
-              <span class="inline-block">{AUTHOR_NAME} |</span> <span class="inline-block">{HERO_ROLE}</span>
+              <span class="inline-block max-sm:block">
+                {AUTHOR_NAME}
+                <span class="max-sm:hidden"> |</span>
+              </span>{' '}
+              <span class="inline-block max-sm:block">{HERO_ROLE}</span>
             </h1>
             <p class="m-0 max-w-[34ch] text-[clamp(1.15rem,2vw,1.45rem)] leading-[1.7] text-ink-soft">{TAGLINE}</p>
-            <div class="flex flex-wrap gap-4">
+            <div class="grid auto-cols-fr gap-4 max-sm:w-full sm:grid-flow-col">
               <Button href={withBase('/resume/')}>
                 이력서 보기
                 <Icon icon={getIcon('arrow-right')} />

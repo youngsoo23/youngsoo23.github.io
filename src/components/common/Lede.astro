@@ -1,9 +1,11 @@
 ---
 interface Props {
   class?: string;
+  /** 구획 제목이 아닌 설명문이면 `p`로 렌더링한다. */
+  as?: 'h2' | 'p';
 }
 
-const { class: className } = Astro.props;
+const { class: className, as: Element = 'h2' } = Astro.props;
 
 const baseClasses: string[] = [
   'my-[0.67em]',
@@ -15,6 +17,6 @@ const baseClasses: string[] = [
 ];
 ---
 
-<h2 class:list={[baseClasses, className]}>
+<Element class:list={[baseClasses, className]}>
   <slot />
-</h2>
+</Element>

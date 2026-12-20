@@ -16,6 +16,10 @@ import { getIcon } from '@/lib/icons';
         spellcheck="false"
         placeholder="글, 프로젝트, 경력 검색"
         aria-label="검색어"
+        role="combobox"
+        aria-autocomplete="list"
+        aria-expanded="false"
+        aria-controls="search-results"
       />
     </div>
     <div class="search-results" id="search-results" role="listbox" aria-label="검색 결과">
@@ -125,6 +129,7 @@ import { getIcon } from '@/lib/icons';
     let activeIndex = -1;
     let debounceTimer: ReturnType<typeof setTimeout> | undefined;
     let queryId = 0;
+    let returnFocusTo: HTMLElement | null = null;
     let historyIndex = -1;
     const HISTORY_KEY = 'site-search-history';
 
@@ -167,6 +172,8 @@ import { getIcon } from '@/lib/icons';
       results.append(p);
       items = [];
       activeIndex = -1;
+      input!.setAttribute('aria-expanded', 'false');
+      input!.removeAttribute('aria-activedescendant');
     }
 
     function setActive(index: number) {
@@ -175,6 +182,8 @@ import { getIcon } from '@/lib/icons';
         item.setAttribute('aria-selected', String(i === index));
       });
       items[index]?.scrollIntoView({ block: 'nearest' });
+      if (items[index]) input!.setAttribute('aria-activedescendant', items[index].id);
+      else input!.removeAttribute('aria-activedescendant');
     }
 
     async function runSearch(query: string) {
@@ -195,8 +204,10 @@ import { getIcon } from '@/lib/icons';
         return;
       }
       results.innerHTML = '';
-      items = top.map((result) => {
+      input!.setAttribute('aria-expanded', 'true');
+      items = top.map((result, index) => {
         const link = document.createElement('a');
+        link.id = `search-result-${index}`;
         link.className = 'search-result';
         link.href = result.item.url;
         link.setAttribute('role', 'option');
@@ -215,6 +226,8 @@ import { getIcon } from '@/lib/icons';
     }
 
     function openOverlay() {
+      // 닫을 때 포커스를 돌려줄 요소. 단축키로 열면 열기 전 포커스 위치를 쓴다.
+      returnFocusTo = document.activeElement instanceof HTMLElement ? document.activeElement : openBtn;
       overlay!.hidden = false;
       document.body.style.overflow = 'hidden';
       input!.value = '';
@@ -227,6 +240,8 @@ import { getIcon } from '@/lib/icons';
     function closeOverlay() {
       overlay!.hidden = true;
       document.body.style.overflow = '';
+      returnFocusTo?.focus();
+      returnFocusTo = null;
     }
 
     input.addEventListener(
@@ -320,6 +335,11 @@ import { getIcon } from '@/lib/icons';
     color: var(--ink);
   }
 
+  .search-input-row:focus-within {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
   .search-icon {
     display: inline-flex;
     flex: none;
@@ -329,7 +349,7 @@ import { getIcon } from '@/lib/icons';
     flex: 1;
     min-width: 0;
     border: 0;
-    outline: none;
+    outline: none; /* 포커스 표시는 바깥 .search-input-row:focus-within에서 한다 */
     background: transparent;
     color: var(--ink);
     caret-color: var(--accent);
@@ -388,10 +408,14 @@ import { getIcon } from '@/lib/icons';
       background-color 120ms ease;
   }
 
+  .search-result:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
   .search-result:hover,
   .search-result:focus-visible,
   .search-result[aria-selected='true'] {
-    outline: none;
     translate: 1px 1px;
     background: var(--accent);
     box-shadow: 2px 2px 0 0 var(--ink);

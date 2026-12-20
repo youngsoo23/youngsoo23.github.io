@@ -74,9 +74,13 @@
     background-color 120ms ease;
 }
 
+.theme-close-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .theme-close-btn:hover,
 .theme-close-btn:focus-visible {
-  outline: none;
   background: var(--accent);
   box-shadow: none;
   color: var(--bg);

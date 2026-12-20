@@ -33,7 +33,7 @@ const slug = Astro.params.tag!;
 <Layout title={`#${name} — ${SITE_NAME}`} description={`"${name}" 태그가 붙은 글`} canonicalPath={`/tags/${slug}/`}>
   <main class="content-shell">
     <PageHero title={`# ${name}`}>
-      <Lede>{posts.length === 0 ? '아직 글이 없습니다.' : `"${name}" 태그가 붙은 글 ${posts.length}개`}</Lede>
+      <Lede as="p">{posts.length === 0 ? '아직 글이 없습니다.' : `"${name}" 태그가 붙은 글 ${posts.length}개`}</Lede>
     </PageHero>
 
     {posts.length > 0 && (

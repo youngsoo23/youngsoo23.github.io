@@ -10,7 +10,7 @@ import { totalExperience } from '@/data/career';
 <Layout title={`경력 — ${SITE_NAME}`} description={EXPERIENCE_DESCRIPTION} canonicalPath="/career/">
   <main class="content-shell">
     <PageHero title="경력" hideTitle>
-      <Lede>{EXPERIENCE_DESCRIPTION}</Lede>
+      <Lede as="p">{EXPERIENCE_DESCRIPTION}</Lede>
       <p class="m-0 text-ink-soft">
         총 경력 <strong class="text-ink">{totalExperience}</strong>
       </p>

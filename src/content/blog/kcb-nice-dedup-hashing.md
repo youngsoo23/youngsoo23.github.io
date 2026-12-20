@@ -4,6 +4,7 @@ description: "실명인증 API 호출마다 비용이 드는 구조에서 중복
 date: 2026-07-26
 tags: ["Security", "Hashing", "Cost Optimization"]
 draft: false
+projects: ["toggle-3-0"]
 ---
 
 ## 문제: 인증 API는 호출할 때마다 비용이 든다

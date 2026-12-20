@@ -4,6 +4,7 @@ description: "Stripe·PortOne 연동 과정에서 idempotency key와 비동기 W
 date: 2026-07-25
 tags: ["Payment", "Webhook", "Idempotency"]
 draft: false
+projects: ["toggle-3-0", "global-mvp"]
 ---
 
 ## 문제: 결제 상태를 누가 책임질 것인가
@@ -20,7 +21,7 @@ PortOne API 문서를 검토한 뒤, 서버가 결제 상태의 단일 진실 �
 - 실제 상태를 바꾸는 건 오직 **PortOne Webhook**뿐입니다. 프론트의 호출은 상태를 조회(GET)할 뿐, 직접 쓰지 않습니다.
 - 상태 전이는 `prepared → completed`로만 가능하도록 가드를 걸었습니다. 같은 Webhook이 재전송되더라도 이미 `completed`면 그대로 무시해, 멱등한 상태 전이를 보장했습니다.
 
-이 구조 덕분에 클라이언트 통신 장애로 인한 정합성 이슈는 완전히 사라졌습니다.
+이 구조 덕분에 클라이언트 통신 장애로 인한 정합성 이슈는 해소했습니다. 동시 Webhook 수신은 아직 열려 있는 한계입니다.
 
 ## Stripe에서는 idempotency key로 요청 자체를 멱등하게
 

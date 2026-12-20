@@ -4,6 +4,8 @@ import Layout from '@/components/layout/Layout.astro';
 import ArticleShell from '@/components/posts/ArticleShell.astro';
 import TechList from '@/components/common/TechList.astro';
 import Metric from '@/components/projects/Metric.astro';
+import { getPostsForProject } from '@/lib/content';
+import { postSlug } from '@/lib/posts';
 import { getMetric } from '@/lib/metric';
 import { withBase } from '@/lib/paths';
 import { SITE_NAME } from '@/lib/site';
@@ -16,6 +18,7 @@ export async function getStaticPaths() {
 const { project } = Astro.props;
 const { Content, headings } = await render(project);
 const metric = getMetric(project.data.metric);
+const relatedPosts = await getPostsForProject(project.id);
 ---
 
 <Layout
@@ -40,6 +43,18 @@ const metric = getMetric(project.data.metric);
         <TechList technologies={project.data.tags} label="기술 스택" />
       </div>
       <Content />
+      {relatedPosts.length > 0 && (
+        <section class="mt-12 border-t-2 border-ink pt-6" aria-label="관련 글">
+          <h2 class="mt-0 mb-3 text-[1.3rem]">관련 글</h2>
+          <ul>
+            {relatedPosts.map((post) => (
+              <li>
+                <a href={withBase(`/posts/${postSlug(post)}/`)}>{post.data.title}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </ArticleShell>
   </main>
 </Layout>

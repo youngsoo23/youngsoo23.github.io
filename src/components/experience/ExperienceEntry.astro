@@ -16,7 +16,7 @@ const { role, dates, organization } = Astro.props;
 const linkClasses: string[] = ['[&_a]:text-accent', ...ANIMATED_UNDERLINE_CLASSES];
 ---
 
-<Card as="article">
+<Card as="article" class="print-avoid-break">
   <h2 class:list={['m-0 text-[1.5em] leading-[1.2] font-bold tracking-[0.005em]', ...linkClasses]}>
     {role},{' '}
     {organization.url ? (

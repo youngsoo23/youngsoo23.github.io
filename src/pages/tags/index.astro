@@ -14,7 +14,7 @@ const tags = getAllTags(await getCollection('blog'));
 <Layout title={`태그 — ${SITE_NAME}`} description={TAGS_DESCRIPTION} canonicalPath="/tags/">
   <main class="content-shell">
     <PageHero title="태그" hideTitle>
-      <Lede>{TAGS_DESCRIPTION}</Lede>
+      <Lede as="p">{TAGS_DESCRIPTION}</Lede>
     </PageHero>
 
     <section class="section w-full" aria-label="태그 목록">

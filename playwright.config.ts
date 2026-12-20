@@ -1,7 +1,9 @@
 import { defineConfig } from '@playwright/test';
 
 const SERVER_PORT: number = 4322;
-const SERVER_COMMAND: string = `npm run build && npm run preview -- --port ${SERVER_PORT}`;
+// 테스트용 글(fixture)이 dist/에 섞이지 않도록 별도 폴더에 빌드한다.
+const TEST_OUT_DIR: string = 'dist-test';
+const SERVER_COMMAND: string = `npm run build -- --outDir ${TEST_OUT_DIR} && npm run preview -- --outDir ${TEST_OUT_DIR} --port ${SERVER_PORT}`;
 const BASE_URL: string = `http://localhost:${SERVER_PORT}`;
 const SERVER_TIMEOUT_MS: number = 120 * 1000;
 const VIEWPORT_WIDTH: number = 1280;

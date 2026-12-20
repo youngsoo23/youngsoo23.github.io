@@ -46,6 +46,11 @@
   .content-shell {
     padding: 0;
   }
+
+  /* 경력·프로젝트 카드가 페이지 경계에서 잘리지 않게 한다. */
+  .print-avoid-break {
+    break-inside: avoid;
+  }
 }
 
 @page {

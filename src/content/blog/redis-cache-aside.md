@@ -4,6 +4,7 @@ description: "Global MVP에서 국가·상품 조회 API에 Cache-Aside 캐싱�
 date: 2026-07-25
 tags: ["Redis", "Caching", "Spring Boot"]
 draft: false
+projects: ["global-mvp"]
 ---
 
 ## 문제: 정적 데이터인데 매번 DB를 두드린다

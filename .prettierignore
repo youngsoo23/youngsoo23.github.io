@@ -1,4 +1,5 @@
 dist/
+dist-test/
 .astro/
 public/
 package-lock.json
