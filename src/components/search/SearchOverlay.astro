@@ -22,9 +22,10 @@ import { getIcon } from '@/lib/icons';
         aria-controls="search-results"
       />
     </div>
-    <div class="search-results" id="search-results" role="listbox" aria-label="검색 결과">
-      <p class="search-empty">검색어를 입력하세요</p>
-    </div>
+    <p class="search-empty search-status is-empty" id="search-status" role="status" aria-live="polite">
+      검색어를 입력하세요
+    </p>
+    <div class="search-results" id="search-results" role="listbox" aria-label="검색 결과" hidden></div>
     <div class="theme-overlay-footer">
       <span class="theme-overlay-hints" aria-hidden="true">
         <kbd>↑</kbd>
@@ -121,9 +122,10 @@ import { getIcon } from '@/lib/icons';
     const overlay = document.getElementById('search-overlay');
     const input = document.getElementById('search-input') as HTMLInputElement | null;
     const results = document.getElementById('search-results');
+    const status = document.getElementById('search-status');
     const openBtn = document.getElementById('search-open');
     const closeBtn = document.getElementById('search-close-btn');
-    if (!overlay || !input || !results || !openBtn || !closeBtn) return;
+    if (!overlay || !input || !results || !status || !openBtn || !closeBtn) return;
 
     let items: HTMLAnchorElement[] = [];
     let activeIndex = -1;
@@ -164,12 +166,11 @@ import { getIcon } from '@/lib/icons';
     }
 
     function setEmpty(message: string) {
-      if (!results) return;
-      results.innerHTML = '';
-      const p = document.createElement('p');
-      p.className = 'search-empty';
-      p.textContent = message;
-      results.append(p);
+      if (!results || !status) return;
+      results.replaceChildren();
+      results.hidden = true;
+      status.textContent = message;
+      status.classList.add('is-empty');
       items = [];
       activeIndex = -1;
       input!.setAttribute('aria-expanded', 'false');
@@ -203,7 +204,10 @@ import { getIcon } from '@/lib/icons';
         setEmpty(`"${query}"에 대한 결과가 없습니다.`);
         return;
       }
-      results.innerHTML = '';
+      results.replaceChildren();
+      results.hidden = false;
+      status!.textContent = `결과 ${top.length}건`;
+      status!.classList.remove('is-empty');
       input!.setAttribute('aria-expanded', 'true');
       items = top.map((result, index) => {
         const link = document.createElement('a');
@@ -211,6 +215,7 @@ import { getIcon } from '@/lib/icons';
         link.className = 'search-result';
         link.href = result.item.url;
         link.setAttribute('role', 'option');
+        link.tabIndex = -1;
         const title = document.createElement('span');
         title.className = 'search-result-title';
         title.append(...getHighlightedNodes(result.item.title, getMatchIndices(result, 'title')));
@@ -302,7 +307,8 @@ import { getIcon } from '@/lib/icons';
             active.click();
           }
         } else if (e.key === 'Tab') {
-          const focusables = [input, ...items, closeBtn].filter(Boolean) as HTMLElement[];
+          // 결과 링크는 방향키·activedescendant로 이동하므로 Tab 순서에는 넣지 않는다.
+          const focusables: HTMLElement[] = [input, closeBtn];
           const first = focusables[0];
           const last = focusables[focusables.length - 1];
           if (!first || !last) return;
@@ -365,6 +371,24 @@ import { getIcon } from '@/lib/icons';
 
   .search-input-row input::-webkit-search-cancel-button {
     display: none;
+  }
+
+  .search-results[hidden] {
+    display: none;
+  }
+
+  .search-empty.search-status {
+    padding: 0.9rem 1.1rem 0;
+  }
+
+  .search-empty.search-status.is-empty {
+    min-height: 9rem;
+    padding: 1rem 1.1rem;
+  }
+
+  .search-empty.search-status:not(.is-empty) {
+    font-size: 0.8rem;
+    color: var(--ink-soft);
   }
 
   .search-results {

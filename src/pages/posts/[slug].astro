@@ -47,17 +47,20 @@ const postSchema = JSON.stringify({
       </p>
       <Fragment slot="footer">
         {relatedProjects.length > 0 && (
-          <p class="mt-4 mb-0 max-w-[680px] text-[0.95rem] text-ink-soft">
-            <span class="font-bold text-muted">배경 프로젝트</span>
-            {relatedProjects.map((project) => (
-              <>
-                {' · '}
-                <a class="text-accent underline underline-offset-4" href={withBase(`/projects/${project.id}/`)}>
-                  {projectName(project)}
-                </a>
-              </>
-            ))}
-          </p>
+          <nav class="mt-4 mb-0 max-w-[680px] text-[0.95rem] text-ink-soft" aria-label="배경 프로젝트">
+            <ul class="m-0 flex list-none flex-wrap items-baseline gap-x-3 gap-y-1 p-0">
+              <li class="font-bold text-muted" aria-hidden="true">
+                배경 프로젝트
+              </li>
+              {relatedProjects.map((project) => (
+                <li>
+                  <a class="text-accent underline underline-offset-4" href={withBase(`/projects/${project.id}/`)}>
+                    {projectName(project)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         )}
         {tags.length > 0 && (
           <p class="mt-4 mb-0 flex max-w-[680px] flex-wrap gap-2">

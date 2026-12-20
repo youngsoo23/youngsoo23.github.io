@@ -51,7 +51,8 @@ export const strengths = [
   },
   {
     title: '배포·운영 안정화',
-    detail: 'AWS ECS·Jenkins·CodePipeline 기반 CI/CD를 구성하고, Slack 장애 알림으로 사전 대응 체계를 만듭니다.',
+    detail:
+      'AWS ECS·Jenkins·CodePipeline 기반 CI/CD를 구성하고, Slack 장애 알림으로 문제 발생 직후 대응할 수 있는 체계를 만듭니다.',
     evidence: [{ label: 'Global MVP (Slack 장애 알림)', href: '/projects/global-mvp/' }],
   },
 ];
@@ -73,8 +74,8 @@ export const approach = [
     evidence: [{ label: 'Toggle 3.0 운영 백오피스', href: '/projects/toggle-3-0/' }],
   },
   {
-    title: '장애는 사전에 감지합니다',
-    detail: 'Slack 알림 등으로 장애 징후를 미리 포착해, 운영팀이 문제가 커지기 전에 대응할 수 있는 체계를 우선합니다.',
+    title: '장애는 발생 직후 알 수 있게 합니다',
+    detail: 'Slack 알림으로 장애를 발생 직후 감지해, 운영팀이 바로 대응할 수 있는 체계를 우선합니다.',
     evidence: [{ label: 'Global MVP (Slack 장애 알림)', href: '/projects/global-mvp/' }],
   },
   {

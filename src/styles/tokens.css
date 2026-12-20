@@ -8,7 +8,7 @@
   --line: #d8d6d0;
   --line-strong: #c4c2bb;
   --terminal: #0c0c0b;
-  --accent: #4a9eff;
+  --accent: #1c64a4;
   --accent-soft: color-mix(in srgb, var(--accent) 10%, transparent);
   --green: #2d9f52;
   --yellow: #b8860b;

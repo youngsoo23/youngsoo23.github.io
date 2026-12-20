@@ -44,8 +44,10 @@ const relatedPosts = await getPostsForProject(project.id);
       </div>
       <Content />
       {relatedPosts.length > 0 && (
-        <section class="mt-12 border-t-2 border-ink pt-6" aria-label="관련 글">
-          <h2 class="mt-0 mb-3 text-[1.3rem]">관련 글</h2>
+        <section class="mt-12 border-t-2 border-ink pt-6" aria-labelledby="related-posts-heading">
+          <h2 id="related-posts-heading" class="mt-0 mb-3 text-[1.3rem]">
+            관련 글
+          </h2>
           <ul>
             {relatedPosts.map((post) => (
               <li>
